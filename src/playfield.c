@@ -190,8 +190,11 @@ void Draw_Circles(void) {
 
   // the guide thingy
 
-  for (int i = LastAnimate; i < EndCircle; i++)
-    Draw_Guide(&circles[i], &circles[i + 1]);
+  if (config.drawguider) {
+
+    for (int i = LastAnimate; i < EndCircle; i++)
+      Draw_Guide(&circles[i], &circles[i + 1]);
+  }
 
   // The acual circles
 
