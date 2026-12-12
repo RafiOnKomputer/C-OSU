@@ -38,7 +38,7 @@
 #include <SDL2/SDL.h>
 
 static Vector2 CursorPos = {0};
-
+float CusorSize;
 void Init_Cursor(void) {
 
   HideCursor();
@@ -53,9 +53,15 @@ void Init_Cursor(void) {
 
   CursorPos.x = ScreenWidth / 2.0f;
   CursorPos.y = ScreenHeight / 2.0f;
+
+
+   CusorSize = config.cursor_size * 8.0f;
+  // TODO i think this 8 is a magik num...i will look into it later lol
+
 }
 
-void Draw_Cursor(void) {
+
+Vector2 Get_Cursor_Position(void) {
 
   int dx;
   int dy;
@@ -69,20 +75,13 @@ void Draw_Cursor(void) {
 
   // Prevents Mouse from Going off the screen
 
-  if (CursorPos.x < 0.0f)
-    CursorPos.x = 0.0f;
+  CursorPos.x = fmaxf(0.0f, fminf(CursorPos.x, ScreenWidth));
+  CursorPos.y = fmaxf(0.0f, fminf(CursorPos.y, ScreenHeight));
 
-  if (CursorPos.y < 0.0f)
-    CursorPos.y = 0.0f;
+  return CursorPos; }
 
-  if (CursorPos.x > ScreenWidth)
-    CursorPos.x = ScreenWidth;
 
-  if (CursorPos.y > ScreenHeight)
-    CursorPos.y = ScreenHeight;
-
-  float CusorSize = config.cursor_size * 8.0f;
-  // TODO i think this 8 is a magik num...i will look into it later lol
+void Draw_Cursor(void) {
 
   DrawTexturePro(CursorTexture,
                  (Rectangle){0, 0, CursorTexture.width, CursorTexture.height},
@@ -90,4 +89,3 @@ void Draw_Cursor(void) {
                  (Vector2){CusorSize / 2, CusorSize / 2}, 0.0f, WHITE);
 }
 
-Vector2 Get_Cursor_Position(void) { return CursorPos; }
