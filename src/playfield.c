@@ -248,7 +248,7 @@ void Draw_UI(void) {
   if (config.drawcounter && UI_Drawable) {
     DrawText(
         TextFormat(
-            " 300 = %d\n 100 = %d\n 50 = %d\n Miss = %d\n Accuracy = %.2f%\n",
+            " 300 = %d\n 100 = %d\n 50 = %d\n Miss = %d\n Accuracy = %.2f%%\n",
             P300, P100, P50, miss, accuracy),
         8, 8, 28, (Color){255, 255, 255, UI_Fade});
   }

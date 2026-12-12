@@ -46,7 +46,6 @@ Music BG_Music_Map;
 float gap;
 
 void StartButton(void) {
-  ClearBackground(BLACK);
 
   if (Draw_UI_Button((ScreenWidth - 210), (ScreenHeight - 210), 200, 200,
                      "Start")) {
@@ -74,6 +73,8 @@ void IndexMaps(void) {
   BG_Music_Map = LoadMusicStream(TextFormat("Songs/%s/bg.mp3", config.map));
   PlayMusicStream(BG_Music_Map);
   MapsIndexed = true;
+  SetTextureFilter(BG_Image_Map, TEXTURE_FILTER_BILINEAR);
+
   // UnloadDirectoryFiles(Maps);
 }
 
@@ -117,6 +118,7 @@ void DrawMaps(Maps *IndexMaps, float gap) {
     BG_Image_Map = LoadTexture(TextFormat("Songs/%s/bg.jpg", config.map));
     BG_Music_Map = LoadMusicStream(TextFormat("Songs/%s/bg.mp3", config.map));
     PlayMusicStream(BG_Music_Map);
+    SetTextureFilter(BG_Image_Map, TEXTURE_FILTER_BILINEAR);
   }
 }
 
@@ -125,8 +127,6 @@ void Draw_Map_BG(void) {
   if (config.bg_image) {
 
     Color DARKNESS = (Color){100, 100, 100, 255};
-
-    SetTextureFilter(BG_Image_Map, TEXTURE_FILTER_BILINEAR);
 
     float To_Scale = (float)ScreenHeight / BG_Image_Map.height;
     float BG_Width = BG_Image_Map.width * To_Scale;
@@ -141,6 +141,8 @@ void Draw_Map_BG(void) {
 }
 
 void Draw_Menu(void) {
+
+  ClearBackground(BLACK);
 
   if (!MapsIndexed) {
     IndexMaps();
