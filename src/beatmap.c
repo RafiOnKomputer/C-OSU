@@ -154,7 +154,7 @@ void Init_Beatmap(void) {
     if (strstr(line, "[Colours]")) {
       break;
     }
-    if (sscanf(line, "%d,%*f,%*d,%d,%*d,%d,%*d,%*d",
+    if (sscanf(line, "%u,%*f,%*d,%hhu,%*d,%hhu,%*d,%*d",
                &timingpoints[timingpoint_count].time,
                &timingpoints[timingpoint_count].bank,
                &timingpoints[timingpoint_count].hitvol) == 3) {
@@ -171,7 +171,7 @@ void Init_Beatmap(void) {
       break;
     }
 
-    if (sscanf(line, " %*[^:]: %d,%d,%d", &combo_colours[combo_count].r,
+    if (sscanf(line, " %*[^:]:  %hhu,%hhu,%hhu", &combo_colours[combo_count].r,
                &combo_colours[combo_count].g,
                &combo_colours[combo_count].b) == 3) {
 
@@ -182,8 +182,9 @@ void Init_Beatmap(void) {
   // Beatmap Objects
 
   while (fgets(line, sizeof(line), f)) {
+
     int matched =
-        sscanf(line, "%d,%d,%d,%d,%d", &circles[circle_count].x,
+        sscanf(line, "%hu,%hu,%u,%hhu,%hhu", &circles[circle_count].x,
                &circles[circle_count].y, &circles[circle_count].time,
                &circles[circle_count].type, &circles[circle_count].soundtype);
 
@@ -197,7 +198,7 @@ void Init_Beatmap(void) {
     char *last_comma = strrchr(line, ',');
 
     if (last_comma && strchr(last_comma, ':') && !strchr(last_comma, '|')) {
-      sscanf(last_comma + 1, "%d:%d", &circles[circle_count].normalset,
+      sscanf(last_comma + 1, "%hhu:%hhu", &circles[circle_count].normalset,
              &circles[circle_count].additionBank);
     }
 
@@ -265,7 +266,7 @@ void Init_Beatmap(void) {
 
   for (int i = 0; i < circle_count; i++) {
 
-    circles[i].HitSoundVol = 1.0;
+    circles[i].HitSoundVol = 1.0f;
   }
 
   for (int a = 0; a < timingpoint_count; a++) {
@@ -453,7 +454,6 @@ void Init_Beatmap(void) {
   end_time = circles[circle_count - 1].time;
   SkinScaleMode = config.hires ? 256.0f : 128.0f;
 }
-
 
 void Unload_Beatmap(void) {
   UnloadMusicStream(BG_Music);

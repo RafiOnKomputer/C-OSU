@@ -4,28 +4,32 @@
 #include <stdbool.h>
 
 typedef struct {
-  int x;
-  int y;
-  int time;
-  int type;
-  int soundtype;
-  int soundbank;
-  int color;
-  int combo_number;
-  int normalset;
-  int additionBank;
-  double ApproachingTime;
-  int Score;
+  float ApproachingTime;
+  float endtime;
   float xcord;
   float ycord;
+  float CircleAP;
   float HitSoundVol;
-  double CircleAP;
-  double endtime;
+  Color ComboColor;
+
+  unsigned int time;
+
+  unsigned short x;
+  unsigned short y;
+  short Score;
+
+  unsigned char type;
+  unsigned char soundtype;
+  unsigned char soundbank;
+  unsigned char normalset;
+  unsigned char additionBank;
+  unsigned char color;
+  unsigned char combo_number;
+
   bool active;
   bool exiting;
   bool missed;
   bool ClockRunning;
-  Color ComboColor;
 
 } HitCircle;
 

@@ -240,8 +240,6 @@ void Draw_UI(void) {
                (300.0 * (P300 + P100 + P50 + miss)) * 100.0;
   }
 
-  // The Music Progress in bottom
-
   // the jude numbers in top left
 
   if (config.drawcounter && UI_Drawable) {

@@ -37,15 +37,15 @@ extern float ScreenHeight;
 extern float AP_FadeIn;
 
 typedef struct {
-  int r;
-  int g;
-  int b;
+  unsigned char r;
+  unsigned char g;
+  unsigned char b;
 } ComboColor;
 
 typedef struct {
-  int time;
-  int bank;
-  int hitvol;
+  unsigned int time;
+  unsigned char bank;
+  unsigned char hitvol;
 } TimingPoint;
 
 extern TimingPoint timingpoints[MAX_TIMINGPOINTS];
