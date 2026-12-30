@@ -26,12 +26,12 @@
  *    - Draws Cursor
  *    - Outputs Cursor Cord
  */
-
+#include <math.h>
 #define SDL_MAIN_HANDLED
 
-#include "cursor.h"
 #include "beatmap.h"
 #include "config.h"
+#include "cursor.h"
 #include "raylib.h"
 #include "skinmanager.h"
 
@@ -54,12 +54,9 @@ void Init_Cursor(void) {
   CursorPos.x = ScreenWidth / 2.0f;
   CursorPos.y = ScreenHeight / 2.0f;
 
-
-   CusorSize = config.cursor_size * 8.0f;
+  CusorSize = config.cursor_size * 8.0f;
   // TODO i think this 8 is a magik num...i will look into it later lol
-
 }
-
 
 Vector2 Get_Cursor_Position(void) {
 
@@ -78,8 +75,8 @@ Vector2 Get_Cursor_Position(void) {
   CursorPos.x = fmaxf(0.0f, fminf(CursorPos.x, ScreenWidth));
   CursorPos.y = fmaxf(0.0f, fminf(CursorPos.y, ScreenHeight));
 
-  return CursorPos; }
-
+  return CursorPos;
+}
 
 void Draw_Cursor(void) {
 
@@ -88,4 +85,3 @@ void Draw_Cursor(void) {
                  (Rectangle){CursorPos.x, CursorPos.y, CusorSize, CusorSize},
                  (Vector2){CusorSize / 2, CusorSize / 2}, 0.0f, WHITE);
 }
-
