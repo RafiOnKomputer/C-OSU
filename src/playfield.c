@@ -35,6 +35,7 @@
 #include "menu.h"
 #include "raylib.h"
 #include "skinmanager.h"
+#include <stdio.h>
 double accuracy = 100;
 bool FirstCircle;
 int ShowFPS;
@@ -241,11 +242,6 @@ void Draw_UI(void) {
 
   // The Music Progress in bottom
 
-  if (config.drawprogress && UI_Drawable) {
-    const char *text = TextFormat("Progress %.2f%%", time_left);
-    DrawTextCentered(text, 1.0f, 0.95f, 32, (Color){253, 249, 0, UI_Fade});
-  }
-
   // the jude numbers in top left
 
   if (config.drawcounter && UI_Drawable) {
@@ -288,6 +284,22 @@ void Draw_UI(void) {
 
   // The Fps and Frametime in bottom right
 
+  static char fps[16];
+  static char frametime[16];
+  static char mem[16];
+  static char text[16];
+
+  static int fpsx;
+  static int fpsy;
+
+  static float frametimex;
+  static float frametimey;
+
+  static int memx;
+  static int memy;
+
+  static int SongPosX;
+
   if ((config.drawfps || config.drawframetime) && UI_Drawable) {
     int CurrentFps = GetFPS();
     float CurrentFrametime = LocalClock * 1000.0f;
@@ -299,7 +311,24 @@ void Draw_UI(void) {
 
       ShowFPS = CurrentFps;
       ShowFrametime = CurrentFrametime;
+
+      snprintf(fps, sizeof fps, "%d FPS", ShowFPS);
+      fpsx = ScreenWidth - MeasureText(fps, 24) - 15;
+      fpsy = ScreenHeight - 24 - 15;
+
+      snprintf(frametime, sizeof frametime, "%.2f ms", ShowFrametime);
+      frametimex = ScreenWidth - MeasureText(frametime, 20) - 15;
+      frametimey = ScreenHeight - 20 - 40;
+      snprintf(text, sizeof text, "Progress %.2f%%", time_left);
+      SongPosX = GetCenterX() - (int)(MeasureText(text, 32) / 2);
+
       Clock = 0.0;
+    }
+
+    if (config.drawprogress && UI_Drawable) {
+
+      DrawText(text, SongPosX, ScreenHeight * 0.95, 32,
+               (Color){253, 249, 0, UI_Fade});
     }
 
     // Draws FPS
@@ -312,9 +341,6 @@ void Draw_UI(void) {
       } else {
         FpsColor = (Color){255, 161, 0, UI_Fade};
       }
-      const char *fps = TextFormat("%d FPS", ShowFPS);
-      float fpsx = ScreenWidth - MeasureText(fps, 24) - 15;
-      float fpsy = ScreenHeight - 24 - 15;
 
       DrawText(fps, fpsx, fpsy, 24, FpsColor);
     }
@@ -322,11 +348,6 @@ void Draw_UI(void) {
     // Draws Frametime
 
     if (config.drawframetime && UI_Drawable) {
-      const char *frametime = TextFormat("%.2f ms", ShowFrametime);
-
-      float frametimex = ScreenWidth - MeasureText(frametime, 20) - 15;
-      float frametimey = ScreenHeight - 20 - 40;
-
       DrawText(frametime, frametimex, frametimey, 20,
                (Color){253, 249, 0, UI_Fade});
     }
@@ -347,11 +368,11 @@ void Draw_UI(void) {
 
       MemoryMB = GetMemoryMB();
       Clock_mem = 0.0;
-    }
 
-    const char *mem = TextFormat("%.2f MB", MemoryMB);
-    float memx = ScreenWidth - MeasureText(mem, 20) - 15;
-    float memy = ScreenHeight - 20 - 65;
+      snprintf(mem, sizeof mem, "%.2f MB", MemoryMB);
+      memx = ScreenWidth - MeasureText(mem, 20) - 15;
+      memy = ScreenHeight - 20 - 65;
+    }
 
     DrawText(mem, memx, memy, 20, (Color){0, 121, 241, UI_Fade});
   }
