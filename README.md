@@ -43,6 +43,7 @@ Maps :
   - Quaver : https://osu.ppy.sh/beatmapsets/873811
   - Sakuya (Nights of knights) : https://osu.ppy.sh/beatmapsets/352570
   - Sanae (one more encore) : https://osu.ppy.sh/beatmapsets/27915
+  - i will add credits of others later
 
 Skins : 
   - Mari (Default C-OSU Skin) : https://skins.osuck.net/skins/3036
